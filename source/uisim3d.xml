@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Layout configuration read by uisim3d.m. Library registration is in
+     resources/appDesigner.json. Keep this file beside uisim3d.m. -->
+<UnrealComponent>
+    <DefaultPosition>1 1 320 240</DefaultPosition>
+    <BorderType>none</BorderType>
+    <Padding>0 0 0 0</Padding>
+    <EmptyMessage>Load a sim3d.World from an app callback to display an Unreal Engine scene.</EmptyMessage>
+</UnrealComponent>

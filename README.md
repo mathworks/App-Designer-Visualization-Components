@@ -681,7 +681,7 @@ object remains valid. Rendering requires Simulink 3D Animation R2026b or later.
 Open the editable demo with `appdesigner('uisim3d_demo.mlapp')`. Design View
 shows the component placeholder. Click **Run** to create the example world in
 `startupFcn` and start the viewer. From the Command Window, use
-`[component, world, fig] = runUisim3dDemo()` to get the three scene handles.
+`[component, world, fig] = runuisim3dDemo()` to get the three scene handles.
 
 ### Satellite orbits and ground stations
 
