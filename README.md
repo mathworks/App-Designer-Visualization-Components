@@ -4,7 +4,7 @@
 
 ## Custom Visualization UI Components
 
-This repository contains 17 custom UI components that make additional
+This repository contains 20 custom UI components that make additional
 MATLAB&reg; visualization objects available in App Designer. The components
 wrap charts, axes, and image viewers that are not available as standard
 drag-and-drop App Designer components.
@@ -37,6 +37,9 @@ public properties, and updated programmatically.
 | `uiorthosliceviewer` | Orthogonal slice viewer for 3-D image data | `Visualization - Image & Volume` | Image Processing Toolbox |
 | `uivolshow` | Interactive 3-D volume visualization | `Visualization - Image & Volume` | Image Processing Toolbox |
 | `uipattern` | Antenna radiation pattern | `Visualization - RF & Antennas` | Antenna Toolbox |
+| `uisim3d` | Embedded Unreal Engine scene | `Visualization - Simulation` | Simulink 3D Animation (R2026b+) |
+| `uisatelliteviewer` | Native Satellite Scenario Viewer | `Visualization - Simulation` | Aerospace Toolbox or Satellite Communications Toolbox (R2027a+) |
+| `uirfsiteglobe` | Geographic RF sites and coverage samples on a 3-D globe | `Visualization - RF & Antennas` | Mapping Toolbox (R2026b+) and a toolbox providing `txsite`, `rxsite`, and `coverage` |
 
 ## Features
 
@@ -58,13 +61,13 @@ Choose the file format for your MATLAB release:
 | R2026b or newer | The text versions in [`R2026b/`](R2026b/README.md). |
 | Earlier supported releases | The original `.mlapp` files in this folder. See [MathWorks Products](#mathworks-products) for release and toolbox requirements. |
 
-The R2026b folder contains complete `.m` versions of all 17 custom components
-and 16 demos. The components and four demos use conventional MATLAB class
+The R2026b folder contains complete `.m` versions of all 20 custom components
+and 19 demos. The components and seven demos use conventional MATLAB class
 exports; edit their code in the MATLAB Editor and use the original `.mlapp`
 files for visual design. The other 12 demos use the native App Designer
 `.m`/`.xml` format. Keep each of those pairs together for both running and
 visual editing. See the [format details](R2026b/README.md#editing-and-file-layout)
-for the four conventional demo exports.
+for the seven conventional demo exports.
 
 Choose one version per MATLAB session. Restart MATLAB when switching
 versions, and avoid recursively adding this repository with `genpath`.
@@ -80,7 +83,7 @@ addpath(pwd)
 componentNames = setupPanelWrappedComponents;
 ```
 
-Restart App Designer to refresh the Component Library. Use
+If the Component Library still shows the old list, save your work and reopen App Designer. Use
 [`R2026b/doc/GettingStarted.m`](R2026b/doc/GettingStarted.m) for the text
 versions, and run demos by their unchanged names, such as `uipolaraxes_demo`.
 See the [R2026b guide](R2026b/README.md) for editing and folder contents.
@@ -95,8 +98,8 @@ See the [R2026b guide](R2026b/README.md) for editing and folder contents.
    componentNames = setupPanelWrappedComponents
    ```
 
-4. Restart App Designer if it is already open so that its Component Library
-   refreshes.
+4. If the Component Library still shows the old list, save your work and
+   reopen App Designer.
 5. Open or create an app and locate each component in its assigned Component
    Library category. The categories are listed in the
    [Included Components](#included-components) table and defined in
@@ -625,12 +628,122 @@ app.uipattern.Colormap = turbo(256);
 See `uipattern_demo.mlapp`, or `R2026b/uipattern_demo.m` with its companion
 XML file, for a complete App Designer example.
 
+### Unreal Engine component (`uisim3d`)
+
+<img src="sim3d_icon.png" alt="Unreal Engine component icon" width="96">
+
+Use `uisim3d.mlapp`, a self-contained App Designer Custom UI Component.
+Its Component Library registration is in `resources/appDesigner.json`, as for
+the other components. Run `setupPanelWrappedComponents`, then drag **uisim3d**
+from **Visualization - Simulation** onto your app. Setup registers the supplied
+metadata, including the icon and the light and dark previews.
+
+<img src="component-screenshots/uisim3d.png" alt="Embedded Unreal Engine scene with a blue cube and an orange sphere" width="720">
+
+You can also open `uisim3d.mlapp` directly in App Designer to edit its panel
+and component code:
+
+```matlab
+appdesigner('uisim3d.mlapp')
+```
+
+The text source is retained in `source/uisim3d.m` for
+review and rebuilding with `buildUisim3dMLAPP.m`. The XML in
+`source/uisim3d.xml` is retained from the earlier programmatic version; the
+`.mlapp` has no XML dependency.
+
+The component displays a lightweight placeholder on the design canvas. In an
+app's startup function or button callback, attach a world and start the engine:
+
+```matlab
+world = sim3d.World();
+actor = sim3d.Actor();
+createShape(actor, 'box');
+actor.Color = [0.12 0.48 0.90];
+add(world, actor);
+
+plot(app.uisim3d, world);
+run(app.uisim3d);
+```
+
+`run(component)` starts the scene paused for interactive navigation. For a
+timed simulation, use `run(component, sampleTime, stopTime, pauseTime)`.
+`pause(component)`, `resume(component)`, and `close(component)` forward the
+simulation controls. `component.Viewer` exposes the viewer returned by
+`uisim3dviewer`. `component.World` exposes the attached world.
+`Title` and `BackgroundColor` configure the panel. `ShowProgressDialog`
+controls the progress dialog on viewers that support that property.
+Grid layouts keep the viewer fitted to its panel as the app resizes.
+
+Replacing the scene, calling `close`, or deleting the component releases its
+viewer and closes the attached world's engine connection. The caller's World
+object remains valid. Rendering requires Simulink 3D Animation R2026b or later.
+Open the editable demo with `appdesigner('uisim3d_demo.mlapp')`. Design View
+shows the component placeholder. Click **Run** to create the example world in
+`startupFcn` and start the viewer. From the Command Window, use
+`[component, world, fig] = runUisim3dDemo()` to get the three scene handles.
+
+### Satellite orbits and ground stations
+
+<img src="satelliteviewer_icon.png" alt="Satellite scenario viewer component icon" width="96">
+
+Add **uisatelliteviewer** to the app. Put the following in `startupFcn`,
+using the component name from your Component Browser. Turning off `AutoShow`
+before adding assets keeps MATLAB from opening a separate viewer.
+
+<img src="component-screenshots/uisatelliteviewer.png" alt="Satellite scenario viewer showing DemoSat’s orbit over North America and the Boston ground station" width="720">
+
+```matlab
+t0 = datetime(2026,12,24,12,0,0,'TimeZone','UTC');
+sc = satelliteScenario(t0, t0 + hours(2), 60);
+sc.AutoShow = false;
+satellite(sc, 6871000, 0.001, 51.6, 15, 0, 0, 'Name', 'DemoSat');
+groundStation(sc, 42.36, -71.06, 'Name', 'Boston');
+viewer = plot(app.uisatelliteviewer, sc);
+showAll(viewer);
+```
+
+A Play button can call `play(app.uisatelliteviewer.Scenario)`. Calling
+`close(app.uisatelliteviewer)` releases the embedded viewer and preserves
+the scenario. MATLAB R2026b rejects a panel when constructing the native
+viewer. This workflow was tested in R2027a prerelease.
+Open the editable example with `appdesigner('uisatelliteviewer_demo.mlapp')`
+and click **Run** to display the orbit and ground station.
+
+### RF transmitters, receivers, and calculated coverage
+
+<img src="rfsiteglobe_icon.png" alt="RF site globe component icon" width="96">
+
+Add **uirfsiteglobe** to the app. This callback calculates received power
+using free-space propagation and flat terrain, then displays the samples on
+a Mapping Toolbox globe inside the app.
+
+<img src="component-screenshots/uirfsiteglobe.png" alt="Boston transmitter and receiver on the Streets basemap with color-coded received power and a dBm legend" width="720">
+
+```matlab
+tx = txsite('Name','Boston TX','Latitude',42.36,'Longitude',-71.06, ...
+    'TransmitterFrequency',900e6,'AntennaHeight',20);
+rx = rxsite('Name','Boston RX','Latitude',42.37,'Longitude',-71.05);
+pd = coverage(tx,'freespace','Map','none','MaxRange',3000,'Resolution',150);
+globe = plot(app.uirfsiteglobe, tx, rx, pd);
+```
+
+Call `plot(app.uirfsiteglobe, tx, rx)` for sites alone, or pass `[]` for
+either site type. The color key gives the lower bound of each band for the
+selected `pd.DataVariableName`. The globe uses flat terrain and displays
+geographic antenna heights above that surface. Native Site Viewer features
+such as Cartesian building models and ray tracing visualization use MATLAB's
+separate `siteviewer` window.
+Open the editable example with `appdesigner('uirfsiteglobe_demo.mlapp')`
+and click **Run** to see the two Boston sites and the transmitter's coverage map.
+
 Most components include a corresponding `*_demo.mlapp` file with a complete
 App Designer example and a text version in `R2026b/`.
 
 ## MathWorks Products
 
-The original `.mlapp` files require MATLAB R2024a or newer. The text versions
+The original `.mlapp` distribution supports MATLAB R2024a or newer.
+The three embedded viewers have additional release requirements listed in the component table. The text versions
 in `R2026b/` require MATLAB R2026b or newer. Components marked **MATLAB** in
 the table above have no additional product requirement.
 

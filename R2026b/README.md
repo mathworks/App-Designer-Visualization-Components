@@ -16,7 +16,8 @@ componentNames = setupPanelWrappedComponents;
 uipolaraxes_demo
 ```
 
-Restart App Designer to refresh its Component Library. This folder's setup
+If the Component Library still shows the old list, save your work and reopen
+App Designer. This folder's setup
 function checks the exported `.m` components against its local metadata.
 
 Run [doc/GettingStarted.m](doc/GettingStarted.m) for a programmatic example:
@@ -29,13 +30,13 @@ The [main README](../README.md) describes all components and their APIs.
 
 ## Editing and File Layout
 
-- The 17 component `.m` files are code-only classes. Edit them in the MATLAB
+- The 20 component `.m` files are code-only classes. Edit them in the MATLAB
   Editor; use the original component `.mlapp` files for visual design.
 - Twelve demo apps have a companion `.xml` file containing their App Designer
   layout. Both files are needed to run the app or edit it visually. Keep the
   pair together when moving or sharing an app. Open the demo `.m` file in
   App Designer for visual editing.
-- Four demos are complete conventional MATLAB class exports, with their UI
+- Seven demos are complete conventional MATLAB class exports, with their UI
   creation code included in the `.m` file. They do not need XML. Run them by
   name and edit their code in the MATLAB Editor. Use the original `.mlapp`
   files for visual editing:
@@ -46,10 +47,13 @@ The [main README](../README.md) describes all components and their APIs.
   | [uisliceviewer_demo.m](uisliceviewer_demo.m) | [uisliceviewer_demo.mlapp](../uisliceviewer_demo.mlapp) |
   | [uismithplot_demo.m](uismithplot_demo.m) | [uismithplot_demo.mlapp](../uismithplot_demo.mlapp) |
   | [uivolshow_demo.m](uivolshow_demo.m) | [uivolshow_demo.mlapp](../uivolshow_demo.mlapp) |
+  | [uisim3d_demo.m](uisim3d_demo.m) | [uisim3d_demo.mlapp](../uisim3d_demo.mlapp) |
+  | [uisatelliteviewer_demo.m](uisatelliteviewer_demo.m) | [uisatelliteviewer_demo.mlapp](../uisatelliteviewer_demo.mlapp) |
+  | [uirfsiteglobe_demo.m](uirfsiteglobe_demo.m) | [uirfsiteglobe_demo.mlapp](../uirfsiteglobe_demo.mlapp) |
 
-  R2026b App Designer did not finish opening these four demos for native
+  R2026b App Designer did not finish opening the first four demos for native
   format conversion. Their complete class code was exported using R2026b
-  instead.
+  instead. The embedded satellite viewer requires R2027a.
 - Keep `resources/` beside the component classes so App Designer can find
   the component names, categories, and embedded palette icons.
 - MATLAB supplies the example data used by the demos, including `mri.mat`,

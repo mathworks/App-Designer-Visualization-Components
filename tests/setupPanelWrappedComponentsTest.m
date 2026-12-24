@@ -20,6 +20,9 @@ classdef setupPanelWrappedComponentsTest < matlab.unittest.TestCase
             "uiorthosliceviewer"
             "uivolshow"
             "uipattern"
+            "uisim3d"
+            "uisatelliteviewer"
+            "uirfsiteglobe"
         ]
     end
 
@@ -55,7 +58,7 @@ classdef setupPanelWrappedComponentsTest < matlab.unittest.TestCase
             componentNames = setupFunction();
             resolvedFile = string(which("uipattern"));
 
-            testCase.verifyEqual(numel(componentNames), 17);
+            testCase.verifyEqual(numel(componentNames), 20);
             testCase.verifyEqual( ...
                 lower(resolvedFile), ...
                 lower(fullfile( ...

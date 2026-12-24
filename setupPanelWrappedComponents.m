@@ -101,10 +101,29 @@ if ~isempty(unexpectedResolutions)
         strjoin(unexpectedResolutions, ", "));
 end
 
+% Refresh the folder the same way App Designer does after Configure.
+% Path resolution alone can succeed even if the library rejected the JSON.
+matlab.internal.regfwk.unregisterResources(rootDir);
+matlab.internal.regfwk.enableResources(rootDir);
+spec = matlab.internal.regfwk.ResourceSpecification;
+spec.ResourceName = 'appDesigner';
+spec.ResourceType = 'json';
+resources = matlab.internal.regfwk.getResourceList(spec);
+entry = resources(strcmpi({resources.rootFolder}, rootDir));
+if ~isscalar(entry) || ~isstruct(entry.resourcesFileContents) || ...
+        ~isfield(entry.resourcesFileContents, 'components')
+    error("PanelWrappedComponents:LibraryRegistrationFailed", ...
+        "App Designer could not load its Component Library metadata from %s.", metadataFile);
+end
+libraryNames = string({entry.resourcesFileContents.components.className});
+missing = setdiff(classNames, libraryNames, "stable");
+if ~isempty(missing)
+    error("PanelWrappedComponents:LibraryRegistrationFailed", ...
+        "Components missing from the App Designer library: %s", strjoin(missing, ", "));
+end
 componentNames = classNames;
 
 fprintf("Set up %d App Designer visualization components from:\n%s\n", ...
     numel(componentNames), rootDir);
-fprintf("Restart App Designer if it is already open so that the ");
-fprintf("Component Library refreshes.\n");
+fprintf("If the Component Library still shows the old list, save your work and reopen App Designer.\n");
 end

@@ -19,7 +19,10 @@ classdef componentPackTest < matlab.unittest.TestCase
             uisliceviewer="uisliceviewer", ...
             uiorthosliceviewer="uiorthosliceviewer", ...
             uivolshow="uivolshow", ...
-            uipattern="uipattern")
+            uipattern="uipattern", ...
+            uisim3d="uisim3d", ...
+            uisatelliteviewer="uisatelliteviewer", ...
+            uirfsiteglobe="uirfsiteglobe")
     end
 
     properties (Constant, Access = private)
@@ -41,6 +44,9 @@ classdef componentPackTest < matlab.unittest.TestCase
             "uiorthosliceviewer"
             "uivolshow"
             "uipattern"
+            "uisim3d"
+            "uisatelliteviewer"
+            "uirfsiteglobe"
         ]
     end
 

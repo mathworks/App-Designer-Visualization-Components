@@ -1,5 +1,5 @@
 %% Getting Started with the R2026b Visualization Component Exports
-% This component pack adds 17 visualization components to the App Designer
+% This component pack adds 20 visualization components to the App Designer
 % Component Library. The components wrap MATLAB charts, axes, maps, and
 % image viewers so they can be placed and resized on an app canvas.
 % Requires MATLAB R2026b or newer. Keep this guide in R2026b/doc so that
@@ -17,9 +17,9 @@ disp(componentNames)
 
 %% Find the Components in App Designer
 % Open or create an app and look under *Visualization - Axes & Maps*,
-% *Visualization - Charts*, *Visualization - Image & Volume*, or
-% *Visualization - RF & Antennas*. Drag a component onto the canvas, then
-% access it through the property name shown in the Component Browser.
+% *Visualization - Charts*, *Visualization - Image & Volume*,
+% *Visualization - RF & Antennas*, or *Visualization - Simulation*.
+% Drag a component onto the canvas, then use its Component Browser name.
 
 %% Create a Polar Plot Programmatically
 % Custom components can also be parented to a UI figure from code. The
